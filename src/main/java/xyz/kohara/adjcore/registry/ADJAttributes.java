@@ -5,6 +5,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
@@ -16,6 +17,7 @@ import net.minecraftforge.registries.RegistryObject;
 import org.w3c.dom.ranges.Range;
 import xyz.kohara.adjcore.ADJCore;
 import xyz.kohara.adjcore.misc.LangGenerator;
+import xyz.kohara.adjcore.registry.entities.RainbowSlimeEntity;
 import xyz.kohara.adjcore.registry.entities.VillagerEntity;
 
 public class ADJAttributes {
@@ -82,6 +84,12 @@ public class ADJAttributes {
 			"Reduces the cooldown of Healing Potions (here read: the duration of Potion Sickness after consumption)"
 	);
 
+	public static final RegistryObject<Attribute> ALL_DAMAGE_DEALT = register(
+			new RangedAttribute(id("player", "damage_dealt"), 1d, -2048d, 2048d).setSyncable(true),
+			"All Damage Dealt",
+			"Increases all damage dealt"
+	);
+
 	private static RegistryObject<Attribute> register(Attribute attribute, String name, String description) {
 		String descriptionID = attribute.getDescriptionId();
 		LangGenerator.addAttributeTranslation(descriptionID, name, description);
@@ -102,6 +110,7 @@ public class ADJAttributes {
 		event.add(EntityType.PLAYER, MUSIC_PITCH.get());
 		event.add(EntityType.PLAYER, FLIGHT_TIME.get());
 		event.add(EntityType.PLAYER, POTION_SICKNESS_REDUCTION.get());
+		event.add(EntityType.PLAYER, ALL_DAMAGE_DEALT.get());
 	}
 
 	public static void onAttributeCreate(EntityAttributeCreationEvent event) {

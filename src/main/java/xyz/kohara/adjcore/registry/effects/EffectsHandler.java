@@ -1,5 +1,6 @@
 package xyz.kohara.adjcore.registry.effects;
 
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -13,6 +14,9 @@ import xyz.kohara.adjcore.ADJConfig;
 import xyz.kohara.adjcore.registry.ADJAttributes;
 import xyz.kohara.adjcore.registry.ADJEffects;
 import xyz.kohara.adjcore.registry.ADJTags;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class EffectsHandler {
 
@@ -36,6 +40,17 @@ public class EffectsHandler {
 		var effect = event.getEffectInstance().getEffect();
 		if (entity.hasEffect(ADJEffects.POTION_SICKNESS.get()) && PotionSicknessEffect.isHealingEffect(effect)) {
 			event.setResult(Event.Result.DENY);
+			return;
+		}
+		if (effect instanceof WellFedEffect) {
+			List<MobEffect> actEffects = new ArrayList<>();
+			entity.getActiveEffects().forEach(i -> actEffects.add(i.getEffect()));
+			for (MobEffect actEffect : actEffects) {
+				if (actEffect instanceof WellFedEffect) {
+					entity.removeEffect(actEffect);
+				}
+			}
+			event.setResult(Event.Result.ALLOW);
 		}
 	}
 

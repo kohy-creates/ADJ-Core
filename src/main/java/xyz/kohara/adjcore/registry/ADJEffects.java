@@ -104,6 +104,26 @@ public class ADJEffects {
 			"Invisible; next attack deals massively increased damage."
 	);
 
+	public static final RegistryObject<MobEffect> WELL_FED = register(
+			"well_fed",
+			new WellFedEffect(1d, "63a3f5c5-b1b1-43c5-aafe-bf9ffa0a2ca2"),
+			"Well Fed",
+			"Minor improvement to all stats and increased life regeneration"
+	);
+
+	public static final RegistryObject<MobEffect> PLENTY_SATISFIED = register(
+			"plenty_satisfied",
+			new WellFedEffect(1.5d, "f29e5ec7-5d58-471e-ad9f-1995360f3dac"),
+			"Plenty Satisfied",
+			"Medium improvement to all stats and increased life regeneration"
+	);
+
+	public static final RegistryObject<MobEffect> EXQUISITELY_STUFFED = register(
+			"exquisitely_stuffed",
+			new WellFedEffect(2d, "6dc6d588-7f1a-45a0-a25d-d8cbfc164709"),
+			"Exquisitely Stuffed",
+			"Major improvement to all stats and increased life regeneration"
+	);
 
 	private static RegistryObject<MobEffect> register(String id, MobEffect effect, String name, String description) {
 		LangGenerator.addEffectTranslation(id, name, description);
